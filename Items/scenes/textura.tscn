@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://vo7capom5411"]
+
+[node name="Textura" type="Sprite2D" unique_id=643144436]
+y_sort_enabled = true

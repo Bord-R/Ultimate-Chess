@@ -1,0 +1,564 @@
+[gd_scene format=3 uid="uid://bm06l08rc5kvg"]
+
+[ext_resource type="Texture2D" uid="uid://dhuvqavdbb8am" path="res://Items/sprites/ElementosMapa/Sprite-BotaoPromocao.png" id="1_6cqvc"]
+[ext_resource type="Script" uid="uid://c6pip5ug04de6" path="res://Items/scripts/promocao.gd" id="1_p28vd"]
+[ext_resource type="Texture2D" uid="uid://bsmhntb0i7qd2" path="res://Items/sprites/Peças/Brancas/Sprite-Torre-Brancas.png" id="2_cwvci"]
+[ext_resource type="Texture2D" uid="uid://kgi8wagq5sv0" path="res://Items/sprites/Peças/Brancas/Sprite-Bispo-Brancas.png" id="3_6ihy6"]
+[ext_resource type="Texture2D" uid="uid://wdagt65lwkfs" path="res://Items/sprites/Peças/Brancas/Sprite-Algoz-Brancas.png" id="3_p28vd"]
+[ext_resource type="Texture2D" uid="uid://b473ar0n0iasd" path="res://Items/sprites/Peças/Brancas/Sprite-Cavalo-Brancas.png" id="4_p28vd"]
+[ext_resource type="Texture2D" uid="uid://b0dndhqgin2lm" path="res://Items/sprites/Peças/Brancas/Sprite-Principe-Brancas.png" id="5_8bd1v"]
+[ext_resource type="Texture2D" uid="uid://bxsa7fj6kjfnh" path="res://Items/sprites/Peças/Brancas/Sprite-Rainha-Brancas.png" id="5_ge5hk"]
+[ext_resource type="FontFile" uid="uid://88ksqjkvc33s" path="res://Game/Fonts/PressStart2P-Regular.ttf" id="7_8kbri"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0h2g"]
+atlas = ExtResource("1_6cqvc")
+region = Rect2(0, 0, 244, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iismu"]
+atlas = ExtResource("1_6cqvc")
+region = Rect2(488, 0, 244, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jqwh"]
+atlas = ExtResource("1_6cqvc")
+region = Rect2(244, 0, 244, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00eda"]
+atlas = ExtResource("2_cwvci")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2u2k"]
+atlas = ExtResource("3_6ihy6")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_em4hj"]
+atlas = ExtResource("4_p28vd")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwvci"]
+atlas = ExtResource("5_ge5hk")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_k0h2g"]
+font = ExtResource("7_8kbri")
+font_size = 32
+outline_size = 17
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xckb1"]
+atlas = ExtResource("3_p28vd")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bd1v"]
+atlas = ExtResource("3_6ihy6")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ge5hk"]
+atlas = ExtResource("5_8bd1v")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p28vd"]
+atlas = ExtResource("5_ge5hk")
+region = Rect2(0, 0, 96, 0)
+
+[sub_resource type="Animation" id="Animation_xckb1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PecasPeao:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 640)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PecasPeao:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PecasPeao:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0.41960785, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dh5m1"]
+resource_name = "promo_peao"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PecasPeao:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(2, 2),
+"update": 0,
+"values": [Vector2(0, 640), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PecasPeao:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PecasPeao:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0.41960785, 0), Color(0.105882354, 0.19215687, 0.77254903, 0.85882354), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8kbri"]
+resource_name = "promo_soldado"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PecasSoldado:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(2, 2),
+"update": 0,
+"values": [Vector2(0, 640), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PecasSoldado:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PecasSoldado:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0.41960785, 0), Color(0.105882354, 0.19215687, 0.77254903, 0.85882354), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_e6uwr"]
+resource_name = "reset_promo_peao"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PecasPeao:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(2),
+"update": 0,
+"values": [Vector2(0, 640)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PecasPeao:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PecasPeao:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0.41960785, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kmeno"]
+resource_name = "reset_promo_soldado"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PecasSoldado:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(2),
+"update": 0,
+"values": [Vector2(0, 640)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PecasSoldado:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PecasSoldado:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0.41960785, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e6uwr"]
+_data = {
+&"RESET": SubResource("Animation_xckb1"),
+&"promo_peao": SubResource("Animation_dh5m1"),
+&"promo_soldado": SubResource("Animation_8kbri"),
+&"reset_promo_peao": SubResource("Animation_e6uwr"),
+&"reset_promo_soldado": SubResource("Animation_kmeno")
+}
+
+[node name="Promocao" type="CanvasLayer" unique_id=307777629 node_paths=PackedStringArray("Anim", "BotoesPeao", "BotoesSoldado")]
+script = ExtResource("1_p28vd")
+Anim = NodePath("AnimationPlayer")
+BotoesPeao = [NodePath("PecasPeao/5"), NodePath("PecasPeao/6"), NodePath("PecasPeao/7"), NodePath("PecasPeao/12")]
+BotoesSoldado = [NodePath("PecasSoldado/4"), NodePath("PecasSoldado/6"), NodePath("PecasSoldado/11"), NodePath("PecasSoldado/12")]
+
+[node name="PecasPeao" type="Control" parent="." unique_id=677310062]
+visible = false
+modulate = Color(0, 0, 0.41960785, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 640.0
+offset_bottom = 640.0006
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="5" type="TextureButton" parent="PecasPeao" unique_id=952922388]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -120.0
+offset_right = -276.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasPeao/5" unique_id=211901580]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_00eda")
+stretch_mode = 3
+
+[node name="6" type="TextureButton" parent="PecasPeao" unique_id=802253808]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -120.0
+offset_right = -16.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasPeao/6" unique_id=1006024990]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_n2u2k")
+stretch_mode = 3
+
+[node name="7" type="TextureButton" parent="PecasPeao" unique_id=1444988019]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -120.0
+offset_right = 244.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasPeao/7" unique_id=1245497469]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_em4hj")
+stretch_mode = 3
+
+[node name="12" type="TextureButton" parent="PecasPeao" unique_id=305422879]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 260.0
+offset_top = -120.0
+offset_right = 504.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasPeao/12" unique_id=1934519729]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_cwvci")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="PecasPeao" unique_id=1557785716]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -521.0
+offset_top = 141.0
+offset_right = 503.0
+offset_bottom = 173.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ESCOLHA UMA PROMOÇÃO AO SEU PEAO"
+label_settings = SubResource("LabelSettings_k0h2g")
+
+[node name="PecasSoldado" type="Control" parent="." unique_id=975899954]
+visible = false
+modulate = Color(0, 0, 0.41960785, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 640.0
+offset_bottom = 640.0005
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="4" type="TextureButton" parent="PecasSoldado" unique_id=1272163275]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -120.0
+offset_right = -276.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasSoldado/4" unique_id=1770947323]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_xckb1")
+stretch_mode = 3
+
+[node name="6" type="TextureButton" parent="PecasSoldado" unique_id=608970675]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -120.0
+offset_right = -16.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasSoldado/6" unique_id=272216119]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_8bd1v")
+stretch_mode = 3
+
+[node name="11" type="TextureButton" parent="PecasSoldado" unique_id=486054236]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -120.0
+offset_right = 244.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasSoldado/11" unique_id=1400930441]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_ge5hk")
+stretch_mode = 3
+
+[node name="12" type="TextureButton" parent="PecasSoldado" unique_id=1443778850]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 260.0
+offset_top = -120.0
+offset_right = 504.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_k0h2g")
+texture_pressed = SubResource("AtlasTexture_iismu")
+texture_hover = SubResource("AtlasTexture_6jqwh")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="PecasSoldado/12" unique_id=483330092]
+layout_mode = 0
+offset_left = 10.000008
+offset_top = 10.000008
+offset_right = 159.33334
+offset_bottom = 148.66669
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_p28vd")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="PecasSoldado" unique_id=382951688]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -521.0
+offset_top = 141.0
+offset_right = 503.0
+offset_bottom = 173.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ESCOLHA UMA PROMOÇÃO AO SEU SOLDADO"
+label_settings = SubResource("LabelSettings_k0h2g")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=560771598]
+libraries/ = SubResource("AnimationLibrary_e6uwr")

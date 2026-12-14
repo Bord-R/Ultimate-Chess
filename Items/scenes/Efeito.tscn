@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4nqvlrrfofkf"]
+
+[node name="Efeito" type="Sprite2D" unique_id=1569771372]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1798931889]
+texture_scale = 1.15

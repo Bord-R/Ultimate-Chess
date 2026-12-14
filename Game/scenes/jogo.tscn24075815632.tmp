@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cucjgsmukkq5m"]
+
+[ext_resource type="Texture2D" uid="uid://dnkc4k3c07crn" path="res://Items/sprites/Sprite-Tabuleiro.png" id="1_6gevq"]
+[ext_resource type="Script" uid="uid://blxcjbc0arodr" path="res://Game/scripts/jogo.gd" id="1_luoww"]
+[ext_resource type="PackedScene" uid="uid://vo7capom5411" path="res://Items/scenes/textura.tscn" id="2_j7n3n"]
+[ext_resource type="PackedScene" uid="uid://lwww362rquk2" path="res://Items/scenes/StatusPlayer.tscn" id="3_57lcq"]
+[ext_resource type="Texture2D" uid="uid://cc44gyl50hlli" path="res://Items/sprites/Sprite-MolduraTabuleiro.png" id="4_hsqh1"]
+
+[node name="Jogo" type="Node2D" unique_id=640444405 node_paths=PackedStringArray("Tabuleiro", "PontoInicio", "PecasTabuleiro", "Pontos", "StatusBrancas", "StatusPretas")]
+script = ExtResource("1_luoww")
+Tabuleiro = NodePath("Tabuleiro")
+PontoInicio = NodePath("Tabuleiro/Marker2D")
+PecasTabuleiro = NodePath("Pecas")
+Pontos = NodePath("Pontos")
+TexturaCena = ExtResource("2_j7n3n")
+StatusBrancas = NodePath("StatusPlayers/StatusBrancas")
+StatusPretas = NodePath("StatusPlayers/StatusPretas")
+
+[node name="Muldura" type="Sprite2D" parent="." unique_id=187440683]
+position = Vector2(640, 369)
+texture = ExtResource("4_hsqh1")
+
+[node name="Tabuleiro" type="Sprite2D" parent="." unique_id=1748750381]
+position = Vector2(640, 360)
+texture = ExtResource("1_6gevq")
+
+[node name="Marker2D" type="Marker2D" parent="Tabuleiro" unique_id=917618690]
+position = Vector2(-288, 281)
+
+[node name="Pecas" type="Node2D" parent="." unique_id=637795442]
+y_sort_enabled = true
+
+[node name="Pontos" type="Node2D" parent="." unique_id=969440197]
+
+[node name="StatusPlayers" type="Node2D" parent="." unique_id=17117403]
+
+[node name="StatusBrancas" parent="StatusPlayers" unique_id=662205918 instance=ExtResource("3_57lcq")]
+position = Vector2(150, 334)
+
+[node name="StatusPretas" parent="StatusPlayers" unique_id=924260166 instance=ExtResource("3_57lcq")]
+position = Vector2(1125, 334)

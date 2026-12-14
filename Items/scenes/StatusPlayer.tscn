@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://lwww362rquk2"]
+
+[ext_resource type="Texture2D" uid="uid://ch4mpotl4iywv" path="res://Items/sprites/ElementosMapa/Sprite-StatusPlayer.png" id="1_0b001"]
+[ext_resource type="Script" uid="uid://bvw1nk6ip74kv" path="res://Items/scripts/status_player.gd" id="1_7i8sv"]
+
+[node name="StatusPlayer" type="Node2D" unique_id=1071874109 node_paths=PackedStringArray("Vez")]
+script = ExtResource("1_7i8sv")
+Vez = NodePath("Sprite2D")
+metadata/_custom_type_script = "uid://bvw1nk6ip74kv"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803934352]
+texture = ExtResource("1_0b001")
+hframes = 3
