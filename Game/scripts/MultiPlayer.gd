@@ -13,7 +13,7 @@ const Tabuleiro : PackedScene = preload("res://Game/scenes/Tabuleiro.tscn")
 @onready var sair : Button = get_node("/root/Game/Menu/Sair")
 
 const PORTA : int = 7777
-
+#comentario
 var peer : ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 
 var brancasPlayer : bool = true
