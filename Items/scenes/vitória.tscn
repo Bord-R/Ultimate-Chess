@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bkglyfyvyoog3"]
+
+[ext_resource type="Script" uid="uid://b0do1ae8p3psn" path="res://Items/scripts/Vitoria.gd" id="1_7225n"]
+[ext_resource type="Shader" uid="uid://d335f2b8j7bn8" path="res://Items/shaders/borrao.gdshader" id="1_pd5d6"]
+[ext_resource type="FontFile" uid="uid://88ksqjkvc33s" path="res://Game/Fonts/PressStart2P-Regular.ttf" id="2_7225n"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0h2g"]
+shader = ExtResource("1_pd5d6")
+shader_parameter/Intencidade = 2.500000095
+shader_parameter/cor = Color(0.022419473, 0.011018814, 0.12907049, 1)
+shader_parameter/valor = 0.5000000074506
+shader_parameter/alpha = 0.7450000353875
+
+[sub_resource type="LabelSettings" id="LabelSettings_6jqwh"]
+font = ExtResource("2_7225n")
+font_size = 56
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.06066667, 0, 0.13, 0.22745098)
+shadow_offset = Vector2(1, 20)
+
+[node name="Vitória" type="CanvasLayer" unique_id=1070827765 node_paths=PackedStringArray("texto", "fundoBorrado")]
+script = ExtResource("1_7225n")
+texto = NodePath("Mensagem")
+fundoBorrado = NodePath("ColorRect")
+metadata/_custom_type_script = "uid://b0do1ae8p3psn"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=103954148]
+material = SubResource("ShaderMaterial_k0h2g")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 750.0
+offset_bottom = 749.99805
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Mensagem" type="Label" parent="." unique_id=1493611767]
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = 650.0
+offset_right = 601.0
+offset_bottom = 714.00195
+grow_horizontal = 2
+grow_vertical = 2
+text = "Empate por afogamento"
+label_settings = SubResource("LabelSettings_6jqwh")
+horizontal_alignment = 1
+vertical_alignment = 1

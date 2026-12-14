@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://blxcjbc0arodr" path="res://Game/scripts/jogo.gd" id="1_axqml"]
 [ext_resource type="PackedScene" uid="uid://vo7capom5411" path="res://Items/scenes/textura.tscn" id="2_qditj"]
-[ext_resource type="Script" uid="uid://byorjmvj8ev1i" path="res://Items/scripts/pecas.gd" id="3_vc3fk"]
-[ext_resource type="Script" uid="uid://dnrlwikfylvro" path="res://Items/scripts/Efeitos.gd" id="4_k85nv"]
+[ext_resource type="Script" uid="uid://byorjmvj8ev1i" path="res://Items/scripts/pecas/pecas.gd" id="3_vc3fk"]
+[ext_resource type="Script" uid="uid://dnrlwikfylvro" path="res://Items/scripts/Efeitos/Efeitos.gd" id="4_k85nv"]
 [ext_resource type="PackedScene" uid="uid://c4nqvlrrfofkf" path="res://Items/scenes/Efeito.tscn" id="5_ff532"]
 [ext_resource type="PackedScene" uid="uid://b6i1ir4pfj3sf" path="res://Items/scenes/flechas.tscn" id="6_26cxq"]
-[ext_resource type="Script" uid="uid://xuws4ceg786b" path="res://Items/scripts/EfeitosSonoros.gd" id="6_axqml"]
+[ext_resource type="Script" uid="uid://xuws4ceg786b" path="res://Items/scripts/Efeitos/EfeitosSonoros.gd" id="6_axqml"]
 [ext_resource type="Texture2D" uid="uid://dnkc4k3c07crn" path="res://Items/sprites/ElementosMapa/Sprite-Tabuleiro.png" id="6_qorau"]
 [ext_resource type="Texture2D" uid="uid://cc44gyl50hlli" path="res://Items/sprites/ElementosMapa/Sprite-MolduraTabuleiro.png" id="7_rmill"]
 [ext_resource type="PackedScene" uid="uid://lwww362rquk2" path="res://Items/scenes/StatusPlayer.tscn" id="8_dlxc4"]
@@ -14,6 +14,7 @@
 [ext_resource type="FontFile" uid="uid://88ksqjkvc33s" path="res://Game/Fonts/PressStart2P-Regular.ttf" id="10_7sjxp"]
 [ext_resource type="Texture2D" uid="uid://d4kitaldktu24" path="res://Items/sprites/ElementosMapa/Sprite-fundo.png" id="12_f0na2"]
 [ext_resource type="Shader" uid="uid://droowriopyn18" path="res://Items/shaders/Fundo.gdshader" id="12_hfia7"]
+[ext_resource type="PackedScene" uid="uid://bkglyfyvyoog3" path="res://Items/scenes/vitória.tscn" id="15_3okn2"]
 
 [sub_resource type="Gradient" id="Gradient_7sjxp"]
 colors = PackedColorArray(0.0047324244, 0.05583419, 0.09583794, 1, 0.5230076, 0.121580265, 0.41052398, 1)
@@ -30,7 +31,7 @@ shader_parameter/alpha = 0.20000000298024
 font = ExtResource("10_7sjxp")
 font_size = 32
 
-[node name="Tabuleiro" type="Node2D" unique_id=640444405 node_paths=PackedStringArray("PecasData", "EfeitosPecas", "SonsPeca", "Tabuleiro", "PontoInicio", "PecasTabuleiro", "Pontos", "Promo", "StatusBrancas", "StatusPretas", "posicao")]
+[node name="Tabuleiro" type="Node2D" unique_id=640444405 node_paths=PackedStringArray("PecasData", "EfeitosPecas", "SonsPeca", "Tabuleiro", "PontoInicio", "PecasTabuleiro", "Pontos", "Promo", "StatusBrancas", "StatusPretas", "vitoriaTela", "posicao")]
 script = ExtResource("1_axqml")
 PecasData = NodePath("Recursos/PecasData")
 EfeitosPecas = NodePath("Recursos/EfeitosVisuais")
@@ -43,6 +44,7 @@ Promo = NodePath("Promocao")
 TexturaCena = ExtResource("2_qditj")
 StatusBrancas = NodePath("Mapa/StatusPlayers/StatusBrancas")
 StatusPretas = NodePath("Mapa/StatusPlayers/StatusPretas")
+vitoriaTela = NodePath("Vitória")
 posicao = NodePath("Mapa/Label")
 
 [node name="Recursos" type="Node" parent="." unique_id=1574758449]
@@ -122,3 +124,5 @@ horizontal_alignment = 1
 
 [node name="Promocao" parent="." unique_id=307777629 node_paths=PackedStringArray("Jogo") instance=ExtResource("9_3lgb3")]
 Jogo = NodePath("..")
+
+[node name="Vitória" parent="." unique_id=857196459 instance=ExtResource("15_3okn2")]

@@ -35,6 +35,8 @@ enum ESTADO_JOGO {JOGANDO, PROMOVENDO, TROCANDO, FIM_DE_JOGO}
 @export var StatusBrancas : StatusPlayer = null
 @export var StatusPretas : StatusPlayer = null
 
+@export var vitoriaTela : Vitoria = null
+
 #posição
 @export var posicao : Label = null
 
@@ -445,10 +447,11 @@ func verificaFimDeJogo():
 	var posicaoRei : Vector2i = PecasData.ReiBrancoPos if brancas else PecasData.ReiPretoPos
 
 	if PecasData.emXeque(posicaoRei, brancas,  tabuleiroMatriz, comerciantesQuePodemMorrer):
-		print("xeque mate")
+		vitoriaTela.mostrarVitoria(false, brancas)
 		return
 
-	print("afogamento")
+	vitoriaTela.mostrarVitoria(true)
+
 
 func atualizaReisPos():
 	PecasData.ReiBrancoPos = PecasData.encontraPeca(PecasData.PECAS.REI_B, tabuleiroMatriz)

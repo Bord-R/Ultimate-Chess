@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bm06l08rc5kvg"]
 
 [ext_resource type="Texture2D" uid="uid://dhuvqavdbb8am" path="res://Items/sprites/ElementosMapa/Sprite-BotaoPromocao.png" id="1_6cqvc"]
-[ext_resource type="Script" uid="uid://c6pip5ug04de6" path="res://Items/scripts/promocao.gd" id="1_p28vd"]
+[ext_resource type="Script" uid="uid://c6pip5ug04de6" path="res://Items/scripts/pecas/promocao.gd" id="1_p28vd"]
 [ext_resource type="Texture2D" uid="uid://bsmhntb0i7qd2" path="res://Items/sprites/Peças/Brancas/Sprite-Torre-Brancas.png" id="2_cwvci"]
 [ext_resource type="Texture2D" uid="uid://kgi8wagq5sv0" path="res://Items/sprites/Peças/Brancas/Sprite-Bispo-Brancas.png" id="3_6ihy6"]
 [ext_resource type="Texture2D" uid="uid://wdagt65lwkfs" path="res://Items/sprites/Peças/Brancas/Sprite-Algoz-Brancas.png" id="3_p28vd"]

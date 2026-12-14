@@ -60,26 +60,20 @@ grow_vertical = 2
 text = "Ultimate Chess"
 label_settings = SubResource("LabelSettings_k0h2g")
 
-[node name="Criar Sala" type="Button" parent="." unique_id=74885582]
-offset_left = 129.0
-offset_top = 296.0
-offset_right = 523.0
-offset_bottom = 420.0
+[node name="BuscarSala" type="Button" parent="." unique_id=74885582]
+offset_left = 130.0
+offset_top = 302.0
+offset_right = 586.0
+offset_bottom = 426.0
+theme_override_fonts/font = ExtResource("1_rld4a")
 theme_override_font_sizes/font_size = 32
-text = "Criar Sala"
-
-[node name="Entrar em uma Sala" type="Button" parent="." unique_id=1810238089]
-offset_left = 136.0
-offset_top = 437.0
-offset_right = 478.0
-offset_bottom = 561.0
-theme_override_font_sizes/font_size = 32
-text = "Entrar em uma Sala"
+text = "Buscar Partida"
 
 [node name="Sair" type="Button" parent="." unique_id=546342410]
-offset_left = 134.0
-offset_top = 581.0
-offset_right = 327.0
-offset_bottom = 677.0
+offset_left = 130.0
+offset_top = 434.0
+offset_right = 323.0
+offset_bottom = 530.0
+theme_override_fonts/font = ExtResource("1_rld4a")
 theme_override_font_sizes/font_size = 32
 text = "Sair"

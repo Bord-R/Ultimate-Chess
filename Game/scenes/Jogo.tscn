@@ -6,4 +6,16 @@
 
 [node name="Menu" parent="." unique_id=1814727710 instance=ExtResource("2_j4wri")]
 
+[node name="BuscarSala" parent="Menu" index="2" unique_id=74885582]
+offset_left = 128.0
+offset_top = 238.0
+offset_right = 522.0
+offset_bottom = 362.0
+
+[node name="Sair" parent="Menu" index="3" unique_id=546342410]
+offset_left = 129.0
+offset_top = 381.0
+offset_right = 322.0
+offset_bottom = 477.0
+
 [editable path="Menu"]

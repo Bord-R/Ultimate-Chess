@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6i1ir4pfj3sf"]
 
 [ext_resource type="Texture2D" uid="uid://dqook0l6emofa" path="res://Items/sprites/Peças/Sprite-Flechas.png" id="1_cf4qi"]
-[ext_resource type="Script" uid="uid://c01oyhc2m2b5t" path="res://Items/scripts/flechas.gd" id="2_1bhjd"]
+[ext_resource type="Script" uid="uid://c01oyhc2m2b5t" path="res://Items/scripts/Efeitos/flechas.gd" id="2_1bhjd"]
 [ext_resource type="Texture2D" uid="uid://d0t1wycxymt2x" path="res://Items/sprites/Peças/Sprite-flechaLuz.png" id="3_l23rm"]
 
 [node name="Flechas" type="Sprite2D" unique_id=1146002836]
