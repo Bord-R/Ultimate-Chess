@@ -2,12 +2,87 @@
 
 [ext_resource type="Texture2D" uid="uid://ch4mpotl4iywv" path="res://Items/sprites/ElementosMapa/Sprite-StatusPlayer.png" id="1_0b001"]
 [ext_resource type="Script" uid="uid://bvw1nk6ip74kv" path="res://Items/scripts/status_player.gd" id="1_7i8sv"]
+[ext_resource type="Texture2D" uid="uid://qjl8oceluxn" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-peao.png" id="4_m4dgf"]
+[ext_resource type="Texture2D" uid="uid://cwv5xc3wybp0p" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-Soldado.png" id="5_ff4wa"]
+[ext_resource type="Texture2D" uid="uid://d3g1my8nkwu43" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-torre.png" id="6_2375a"]
+[ext_resource type="Texture2D" uid="uid://cowhjx0mlxebx" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-bispo.png" id="7_gh7w6"]
+[ext_resource type="Texture2D" uid="uid://duxvp14h0eif" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-cavalo.png" id="8_kup6j"]
+[ext_resource type="Texture2D" uid="uid://bug3vl3gwo0yi" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-comerciante.png" id="9_l7pr7"]
+[ext_resource type="Texture2D" uid="uid://c66vxt1tdd6ls" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-algoz.png" id="10_jnv42"]
+[ext_resource type="Texture2D" uid="uid://d3e3tn6ipn6rq" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-balestra.png" id="11_wdema"]
+[ext_resource type="Texture2D" uid="uid://d4mogcmj24o3x" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-mago.png" id="12_1prpo"]
+[ext_resource type="Texture2D" uid="uid://2oftdwctt4xb" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-bobo.png" id="13_rspc2"]
+[ext_resource type="Texture2D" uid="uid://dbg53pwbo8et2" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-rainha.png" id="14_gkb1h"]
+[ext_resource type="Texture2D" uid="uid://w56g7fq7ujm1" path="res://Items/sprites/ElementosMapa/pecasPegas/Sprite-principe.png" id="14_sk4ct"]
 
-[node name="StatusPlayer" type="Node2D" unique_id=1071874109 node_paths=PackedStringArray("Vez")]
+[node name="StatusPlayer" type="Node2D" unique_id=1071874109 node_paths=PackedStringArray("Vez", "GuardadorPecasCapturadas")]
 script = ExtResource("1_7i8sv")
 Vez = NodePath("Sprite2D")
+GuardadorPecasCapturadas = NodePath("Pecas")
 metadata/_custom_type_script = "uid://bvw1nk6ip74kv"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803934352]
 texture = ExtResource("1_0b001")
 hframes = 3
+
+[node name="Pecas" type="Node2D" parent="." unique_id=545062835]
+
+[node name="2" type="Sprite2D" parent="Pecas" unique_id=755027032]
+position = Vector2(-89, -103)
+texture = ExtResource("4_m4dgf")
+hframes = 2
+
+[node name="3" type="Sprite2D" parent="Pecas" unique_id=204115289]
+position = Vector2(-89, -36)
+texture = ExtResource("5_ff4wa")
+hframes = 2
+
+[node name="5" type="Sprite2D" parent="Pecas" unique_id=2063945766]
+position = Vector2(-89, 30)
+texture = ExtResource("6_2375a")
+hframes = 2
+
+[node name="6" type="Sprite2D" parent="Pecas" unique_id=297122139]
+position = Vector2(-34, -103)
+texture = ExtResource("7_gh7w6")
+hframes = 2
+
+[node name="7" type="Sprite2D" parent="Pecas" unique_id=1856612727]
+position = Vector2(-34, -35)
+texture = ExtResource("8_kup6j")
+hframes = 2
+
+[node name="1" type="Sprite2D" parent="Pecas" unique_id=1420524373]
+position = Vector2(-36, 29)
+texture = ExtResource("9_l7pr7")
+hframes = 2
+
+[node name="4" type="Sprite2D" parent="Pecas" unique_id=852886035]
+position = Vector2(35, -104)
+texture = ExtResource("10_jnv42")
+hframes = 2
+
+[node name="8" type="Sprite2D" parent="Pecas" unique_id=865635453]
+position = Vector2(36, -36)
+texture = ExtResource("11_wdema")
+hframes = 2
+
+[node name="9" type="Sprite2D" parent="Pecas" unique_id=1521519861]
+position = Vector2(36, 29)
+texture = ExtResource("12_1prpo")
+hframes = 2
+
+[node name="10" type="Sprite2D" parent="Pecas" unique_id=1638478483]
+position = Vector2(90, -104)
+texture = ExtResource("13_rspc2")
+hframes = 2
+
+[node name="11" type="Sprite2D" parent="Pecas" unique_id=1696555806]
+position = Vector2(90, -36)
+texture = ExtResource("14_sk4ct")
+hframes = 2
+
+[node name="12" type="Sprite2D" parent="Pecas" unique_id=347132927]
+position = Vector2(90, 29)
+texture = ExtResource("14_gkb1h")
+hframes = 2

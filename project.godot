@@ -13,6 +13,9 @@ config_version=5
 config/name="Ultimate Chess"
 run/main_scene="uid://bvyl8j3dq3ui6"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.16568649, 0.0058479644, 0.1638259, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://dwt4bwn2sfck3"
 config/icon="uid://dwt4bwn2sfck3"
 
 [audio]
@@ -27,11 +30,12 @@ rede="*uid://dv2ai6xomqdia"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode=4
+window/size/initial_position_type=0
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/stretch/scale_mode="integer"
 
 [file_customization]
 

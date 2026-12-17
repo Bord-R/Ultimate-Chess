@@ -1,4 +1,4 @@
-extends Node2D
+extends CanvasLayer
 
 signal mudouVez(_brancas : bool)
 signal pecaMorreu(_peca_morta : Pecas.PECAS, _peca_matou : Pecas.PECAS, _tabuleiro : Array, _posicao : Vector2i, _vez_brancas : bool, _comerciantes_morrer : Array[Vector2i])
@@ -17,6 +17,7 @@ enum ESTADO_JOGO {JOGANDO, PROMOVENDO, TROCANDO, FIM_DE_JOGO}
 
 #Tabuleiro do jogo
 @export var Tabuleiro : Sprite2D = null
+@export var MolduraTabuleiro : Sprite2D = null
 @export var PontoInicio : Marker2D = null
 
 #onde as peças ficaram
@@ -87,9 +88,14 @@ var inverterVisao : bool = false
 func _ready() -> void:
 	inverterVisao = rede and rede.modoOnline and not rede.brancasPlayer
 	if inverterVisao: Tabuleiro.flip_v = true
+
+	MolduraTabuleiro.frame = 0 if inverterVisao else 1
+
 	mudouVez.connect(StatusBrancas.mostraAVez)
 	mudouVez.connect(StatusPretas.mostraAVez)
 	pecaMorreu.connect(PecasData.pecaMorreu)
+	pecaMorreu.connect(StatusBrancas.mostrarPecasCapturadas)
+	pecaMorreu.connect(StatusPretas.mostrarPecasCapturadas)
 	Promo.pecaEscolhida.connect(aplicandoPromoPeca)
 	mudouVez.emit(brancas)
 	comercianteTroca.connect(PecasData.mostrarPecas)
@@ -447,7 +453,7 @@ func verificaFimDeJogo():
 	var posicaoRei : Vector2i = PecasData.ReiBrancoPos if brancas else PecasData.ReiPretoPos
 
 	if PecasData.emXeque(posicaoRei, brancas,  tabuleiroMatriz, comerciantesQuePodemMorrer):
-		vitoriaTela.mostrarVitoria(false, brancas)
+		vitoriaTela.mostrarVitoria(false, not brancas)
 		return
 
 	vitoriaTela.mostrarVitoria(true)

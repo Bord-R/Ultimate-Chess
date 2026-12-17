@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d4kitaldktu24" path="res://Items/sprites/ElementosMapa/Sprite-fundo.png" id="2_ob3i8"]
 
 [sub_resource type="Gradient" id="Gradient_6inki"]
-colors = PackedColorArray(0.023349999, 0.011000002, 0.05, 1, 0.36143047, 0.0014029392, 0.23662853, 1)
+colors = PackedColorArray(0.09493331, 0.054670535, 0.15227279, 1, 0.6509673, 0.0060236114, 0.4394558, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_k0h2g"]
 gradient = SubResource("Gradient_6inki")
@@ -14,7 +14,7 @@ fill_to = Vector2(0, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k0h2g"]
 shader = ExtResource("1_lqwdg")
-shader_parameter/alpha = 0.20000000298024
+shader_parameter/alpha = 0.40000000596048
 
 [sub_resource type="LabelSettings" id="LabelSettings_k0h2g"]
 font = ExtResource("1_rld4a")

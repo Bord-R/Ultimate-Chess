@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dakk1nw8hd0k5" path="res://Game/scenes/menu.tscn" id="2_j4wri"]
 
-[node name="Game" type="Node" unique_id=882211164]
+[node name="Game" type="CanvasLayer" unique_id=1506062043]
 
 [node name="Menu" parent="." unique_id=1814727710 instance=ExtResource("2_j4wri")]
 

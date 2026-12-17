@@ -174,7 +174,7 @@ func jogadorConectado(_id : int):
 
 @rpc("authority", "call_local", "reliable")
 func iniciarPartida():
-	var tabuleiroNovo : Node = Tabuleiro.instantiate()
+	var tabuleiroNovo : CanvasLayer = Tabuleiro.instantiate()
 	tabuleiroNovo.name = "Tabuleiro"
 	jogo.add_child(tabuleiroNovo)
 	menu.visible = false

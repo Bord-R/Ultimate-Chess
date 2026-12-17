@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://bkglyfyvyoog3" path="res://Items/scenes/vitória.tscn" id="15_3okn2"]
 
 [sub_resource type="Gradient" id="Gradient_7sjxp"]
-colors = PackedColorArray(0.0047324244, 0.05583419, 0.09583794, 1, 0.5230076, 0.121580265, 0.41052398, 1)
+colors = PackedColorArray(0.013561687, 0.116808586, 0.17881429, 1, 0.6183171, 0.15751863, 0.48805195, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_k0h2g"]
 gradient = SubResource("Gradient_7sjxp")
@@ -25,18 +25,19 @@ fill_from = Vector2(0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hfia7"]
 shader = ExtResource("12_hfia7")
-shader_parameter/alpha = 0.20000000298024
+shader_parameter/alpha = 0.40000000596048
 
 [sub_resource type="LabelSettings" id="LabelSettings_k0h2g"]
 font = ExtResource("10_7sjxp")
 font_size = 32
 
-[node name="Tabuleiro" type="Node2D" unique_id=640444405 node_paths=PackedStringArray("PecasData", "EfeitosPecas", "SonsPeca", "Tabuleiro", "PontoInicio", "PecasTabuleiro", "Pontos", "Promo", "StatusBrancas", "StatusPretas", "vitoriaTela", "posicao")]
+[node name="Tabuleiro" type="CanvasLayer" unique_id=1836695319 node_paths=PackedStringArray("PecasData", "EfeitosPecas", "SonsPeca", "Tabuleiro", "MolduraTabuleiro", "PontoInicio", "PecasTabuleiro", "Pontos", "Promo", "StatusBrancas", "StatusPretas", "vitoriaTela", "posicao")]
 script = ExtResource("1_axqml")
 PecasData = NodePath("Recursos/PecasData")
 EfeitosPecas = NodePath("Recursos/EfeitosVisuais")
 SonsPeca = NodePath("Recursos/Sons")
 Tabuleiro = NodePath("Mapa/Tabuleiro")
+MolduraTabuleiro = NodePath("Mapa/Moldura")
 PontoInicio = NodePath("Mapa/Marker2D")
 PecasTabuleiro = NodePath("Mapa/Pecas")
 Pontos = NodePath("Mapa/Pontos")
@@ -84,6 +85,8 @@ stretch_mode = 1
 [node name="Moldura" type="Sprite2D" parent="Mapa" unique_id=187440683]
 position = Vector2(640, 359.0909)
 texture = ExtResource("7_rmill")
+hframes = 2
+frame = 1
 
 [node name="Tabuleiro" type="Sprite2D" parent="Mapa" unique_id=1748750381]
 position = Vector2(640, 350.00003)
@@ -122,7 +125,6 @@ text = "(0u0)"
 label_settings = SubResource("LabelSettings_k0h2g")
 horizontal_alignment = 1
 
-[node name="Promocao" parent="." unique_id=307777629 node_paths=PackedStringArray("Jogo") instance=ExtResource("9_3lgb3")]
-Jogo = NodePath("..")
+[node name="Promocao" parent="." unique_id=307777629 instance=ExtResource("9_3lgb3")]
 
 [node name="Vitória" parent="." unique_id=857196459 instance=ExtResource("15_3okn2")]

@@ -1,6 +1,37 @@
 extends Node
 class_name Pecas
 
+enum PECAS {
+	VAZIO,
+	COMER_B,
+	PEAO_B,
+	SOLDADO_B,
+	ALGOZ_B,
+	TORRE_B,
+	BISPO_B,
+	CAVALO_B,
+	BALESTRA_B,
+	MAGO_B,
+	BOBO_B,
+	PRINC_B,
+	RAINHA_B,
+	REI_B,
+	
+	COMER_P		= -1,
+	PEAO_P		= -2,
+	SOLDADO_P	= -3,
+	ALGOZ_P		= -4,
+	TORRE_P		= -5,
+	BISPO_P		= -6,
+	CAVALO_P	= -7,
+	BALESTRA_P	= -8,
+	MAGO_P		= -9,
+	BOBO_P		= -10,
+	PRINC_P		= -11,
+	RAINHA_P	= -12,
+	REI_P		= -13
+}
+
 #imagens das Peças
 const PECAS_IMAGENS : Dictionary = {
 
@@ -40,36 +71,7 @@ const PECAS_IMAGENS : Dictionary = {
 const PONTO_IMAGE : CompressedTexture2D = preload("res://Items/sprites/Peças/Sprite-Ponto.png") 
 const PONTO_MATA_IMAGE : CompressedTexture2D = preload("res://Items/sprites/Peças/Sprite-PontoKill.png")
 
-enum PECAS {
-	VAZIO,
-	COMER_B,
-	PEAO_B,
-	SOLDADO_B,
-	ALGOZ_B,
-	TORRE_B,
-	BISPO_B,
-	CAVALO_B,
-	BALESTRA_B,
-	MAGO_B,
-	BOBO_B,
-	PRINC_B,
-	RAINHA_B,
-	REI_B,
-	
-	COMER_P		= -1,
-	PEAO_P		= -2,
-	SOLDADO_P	= -3,
-	ALGOZ_P		= -4,
-	TORRE_P		= -5,
-	BISPO_P		= -6,
-	CAVALO_P	= -7,
-	BALESTRA_P	= -8,
-	MAGO_P		= -9,
-	BOBO_P		= -10,
-	PRINC_P		= -11,
-	RAINHA_P	= -12,
-	REI_P		= -13
-}
+const FONTE : FontFile = preload("res://Game/Fonts/PressStart2P-Regular.ttf")
 
 var boboBrancoMov : PECAS = PECAS.REI_B
 var boboPretoMov : PECAS = PECAS.REI_B
@@ -107,12 +109,17 @@ func colocaPecas( _largura_celula : int, _cena_textura : PackedScene, _pai : Nod
 		for y in _altura_tabuleiro:
 			var _espaco : Sprite2D = _cena_textura.instantiate()
 			_pai.add_child(_espaco)
+
 			var xVisao : int = _largura_tabuleiro -1 -x if _inverter_visao else x
 			var yVisao : int = _altura_tabuleiro -1 -y if _inverter_visao else y
+
 			_espaco.global_position = _local_inicio + Vector2i(int(xVisao * _largura_celula + (float(_largura_celula)/2)), int(-yVisao * _largura_celula - (float(_largura_celula)/2)))
 			_espaco.hframes = 2
 			_espaco.frame = 1 if Vector2i(y, x) == _peca_selecionada else 0
 			_espaco.scale = Vector2(0.75, 0.75)
+
+			if Vector2i(y, x) == _peca_selecionada and _tabuleiro[y][x] != PECAS.VAZIO: mostrarNomePeca(_tabuleiro[y][x], _espaco.global_position, _largura_celula, _pai)
+
 			match _tabuleiro[y][x]:
 				PECAS.REI_P: _espaco.texture = PECAS_IMAGENS.REI_PRETO
 				PECAS.RAINHA_P: _espaco.texture = PECAS_IMAGENS.RAINHA_PRETO
@@ -145,8 +152,6 @@ func colocaPecas( _largura_celula : int, _cena_textura : PackedScene, _pai : Nod
 func removePontos(_pai : Node2D):
 	for _filhos in _pai.get_children():
 		_filhos.queue_free()
-
-##TUTORIAL CHESS IN GODOT 4, BAMBOO DEV, OITAVO VIDEO - 0:15
 
 func pegaMovimentos(_tabuleiro : Array, _posicao: Vector2, _brancas : bool, _comerciantes_morrer : Array[Vector2i] = [], _comerciantes_sem_passo : Array[Vector2i] = [], _verificando_ataque : bool = false) -> Array:
 
@@ -184,8 +189,8 @@ func pecaMorreu(_peca_morta : Pecas.PECAS, _peca_matou : Pecas.PECAS, _tabuleiro
 	if abs(_peca_matou) == PECAS.BOBO_B:
 		if abs(_peca_morta) == PECAS.BOBO_B: return
 
-		if _peca_matou == PECAS.BOBO_B: boboBrancoMov = _peca_morta
-		elif _peca_matou == PECAS.BOBO_P: boboPretoMov = _peca_morta
+		if _peca_matou == PECAS.BOBO_B: boboBrancoMov = abs(_peca_morta)
+		elif _peca_matou == PECAS.BOBO_P: boboPretoMov = abs(_peca_morta)
 
 ###MOVIMENTOS
 
@@ -324,7 +329,7 @@ func pegaMovAlgoz(_posicao : Vector2i, _tabuleiro : Array, _vez_brancas : bool, 
 			var pos = _posicao + (i * j)
 			if validaPosicaoPeca(pos):
 				if verificaEspacoVazio(pos, _tabuleiro): movimentos.append(pos)
-				elif verificaOponente(pos, _tabuleiro, _vez_brancas, j == 2, PECAS.REI_B, _comerciantes_morrer):
+				elif verificaOponente(pos, _tabuleiro, _vez_brancas, j == 2 and not verificaEspacoVazio(_posicao + i, _tabuleiro), PECAS.REI_B, _comerciantes_morrer):
 						movimentos.append(pos)
 				elif j == 1: break
 
@@ -447,13 +452,14 @@ func pegaMovBalestra(_posicao : Vector2i, _tabuleiro : Array, _vez_brancas : boo
 			if validaPosicaoPeca(pos):
 				if verificaEspacoVazio(pos, _tabuleiro):
 					movimentos.append(pos)
+				else: break
 			else: break
 	
 	if _bobo or (_posicao in balestrasRecarga):
 		return movimentos
 
 	for i in direcoesAtaque:
-		for j in range(1, 5):
+		for j in range(1, 4):
 			var pos = _posicao + (i * j)
 			if validaPosicaoPeca(pos):
 				if not verificaEspacoVazio(pos, _tabuleiro): 
@@ -526,6 +532,7 @@ func boboConfessaAoRei(_tabuleiro : Array, _largura_celula : int, _cena_textura 
 	if abs(boboBrancoMov) in [PECAS.COMER_B, PECAS.BALESTRA_B]:
 		var boboBrancoPos : Vector2i = encontraPeca(PECAS.BOBO_B,_tabuleiro)
 		var reiBrancoPos : Vector2i = encontraPeca(PECAS.REI_B, _tabuleiro)
+
 		if abs(boboBrancoPos.x - reiBrancoPos.x) <= 1 and abs(boboBrancoPos.y - reiBrancoPos.y) <= 1:
 			_tabuleiro[boboBrancoPos.x][boboBrancoPos.y] = PECAS.BISPO_B
 			boboBrancoMov = PECAS.VAZIO
@@ -534,6 +541,7 @@ func boboConfessaAoRei(_tabuleiro : Array, _largura_celula : int, _cena_textura 
 	if abs(boboPretoMov) in [PECAS.COMER_B, PECAS.BALESTRA_B]:
 		var boboPretoPos : Vector2i = encontraPeca(PECAS.BOBO_P, _tabuleiro)
 		var reiPretoPos : Vector2i = encontraPeca(PECAS.REI_P, _tabuleiro)
+
 		if abs(boboPretoPos.x - reiPretoPos.x) <= 1 and abs(boboPretoPos.y - reiPretoPos.y) <= 1:
 			_tabuleiro[boboPretoPos.x][boboPretoPos.y] = PECAS.BISPO_P
 			boboPretoMov = PECAS.VAZIO
@@ -595,6 +603,48 @@ func mostrarMovimentos(_ponto_inicial : Vector2, _movimentacao : Array, _largura
 		var xVisao : int = _altura_tabuleiro -1 -i.x if _inverter_visao else i.x
 		var yVisao : int = _largura_tabuleiro -1 -i.y if _inverter_visao else i.y
 		_ponto.global_position = Vector2i(int(_ponto_inicial.x + yVisao * _largura_celula + (float(_largura_celula) / 2)), int(_ponto_inicial.y + -xVisao * _largura_celula - (float(_largura_celula) / 2)))
+
+func mostrarNomePeca(_peca : Pecas.PECAS, _pos_peca : Vector2, _largura_celula : int, _pai : Node2D):
+	var nomePeca : Label = Label.new()
+	_pai.add_child(nomePeca)
+
+	nomePeca.text = achaNomePeca(_peca)
+	nomePeca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nomePeca.z_index = 5
+
+	var definicoesTexto : LabelSettings = LabelSettings.new()
+	definicoesTexto.font = FONTE
+	definicoesTexto.font_size = 10
+	definicoesTexto.outline_color = Color.BLACK
+	definicoesTexto.outline_size = 5
+	nomePeca.label_settings = definicoesTexto
+	definicoesTexto = null
+
+	nomePeca.reset_size()
+	nomePeca.global_position = _pos_peca - Vector2(nomePeca.size.x/2.0, (_largura_celula * 0.5) + nomePeca.size.y)
+
+func achaNomePeca(_peca : Pecas.PECAS) -> String:
+	if abs(_peca) == PECAS.BOBO_B:
+
+		var movAtual : Pecas.PECAS = boboBrancoMov if _peca == PECAS.BOBO_B else boboPretoMov
+		if abs(movAtual) in [PECAS.COMER_B, PECAS.BALESTRA_B]: return "Bobo (Arrependido)"
+		return "Bobo (" + achaNomePeca(movAtual) + ")" 
+
+	match abs(_peca):
+		PECAS.COMER_B: return "Comerciante"
+		PECAS.PEAO_B: return "Peão"
+		PECAS.SOLDADO_B: return "Soldado"
+		PECAS.TORRE_B: return "Torre"
+		PECAS.BISPO_B: return "Bispo"
+		PECAS.CAVALO_B: return "Cavalo"
+		PECAS.ALGOZ_B: return "Algoz"
+		PECAS.BALESTRA_B: return "Balestra"
+		PECAS.MAGO_B: return "Mago"
+		PECAS.PRINC_B: return "Príncipe"
+		PECAS.RAINHA_B: return "Rainha"
+		PECAS.REI_B: return "Rei"
+
+	return ""
 
 func emXeque(_posicao_rei : Vector2i, _vez_brancas : bool, _tabuleiro : Array, _comerciantes_morrer : Array[Vector2i] = [], _largura_tabuleiro : int = 9, _altura_tabuleiro : int = 10) -> bool:
 	if _posicao_rei == Vector2i(-1, -1) or pertoDoMago(_posicao_rei, _tabuleiro): return false
